@@ -1,0 +1,291 @@
+@import "tailwindcss";
+
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap');
+
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+
+@variant dark (&:where(.dark, .dark *));
+
+* {
+  font-family: "Roboto", sans-serif;
+}
+
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-dm: "DM Sans", sans-serif;
+  --font-poppins: "Poppins", sans-serif;
+  --font-roboto: "Roboto", sans-serif;
+
+  --color-base-50: oklch(98.5% .002 247.839);
+  --color-base-100: oklch(96.7% .003 264.542);
+  --color-base-200: oklch(92.8% .006 264.531);
+  --color-base-300: oklch(87.2% .01 258.338);
+  --color-base-400: oklch(70.7% .022 261.325);
+  --color-base-500: oklch(55.1% .027 264.364);
+  --color-base-600: oklch(44.6% .03 256.802);
+  --color-base-700: oklch(37.3% .034 259.733);
+  --color-base-800: oklch(30% 0 0);
+  --color-base-900: oklch(23% 0 0);
+  --color-base-950: oklch(19% 0 0);
+  --color-base-main: #191919;
+
+}
+
+
+/* Bouncy Enter Animation */
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) translateY(15px);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.05) translateY(-5px);
+  }
+
+  75% {
+    transform: scale(0.98) translateY(2px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Smooth Leave Animation */
+@keyframes fadeOutDown {
+  0% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(0.9) translateY(15px);
+  }
+}
+
+
+.animate-bounce-in {
+  animation: bounceIn 0.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.animate-fade-out {
+  animation: fadeOutDown 0.3s ease-in forwards;
+}
+
+
+
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+}
+
+button {
+  cursor: pointer;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+
+  70% {
+    transform: scale(1.15);
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* @keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+} */
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-dm: "DM Sans", sans-serif;
+}
+
+@keyframes wave {
+
+  0%,
+  100% {
+    transform: rotate(-10deg);
+  }
+
+  50% {
+    transform: rotate(15deg);
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+
+
+@keyframes mui-wave {
+  0% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.4;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@utility mui-skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: rgba(0, 0, 0, 0.11);
+  /* EXACT MUI base */
+  animation: mui-wave 1.6s linear infinite;
+
+}
+
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(4px)
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0)
+  }
+}
+
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-6px)
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0)
+  }
+}
+
+@keyframes fadeLeft {
+  from {
+    opacity: 0;
+    transform: translateX(4px)
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0)
+  }
+}
+
+@keyframes fadeRight {
+  from {
+    opacity: 0;
+    transform: translateX(-4px)
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0)
+  }
+}
+
+.fade-up {
+  animation: fadeUp .35s ease both .05s
+}
+
+
+.fade-down {
+  animation: fadeDown .35s ease both .05s
+}
+
+
+.fade-left {
+  animation: fadeLeft .35s ease both .05s
+}
+
+
+.fade-right {
+  animation: fadeRight .35s ease both .05s
+}
+
+
+
+
+
+
+@keyframes icon-pop {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+
+  60% {
+    transform: scale(1.15);
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-icon-pop {
+  animation: icon-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}

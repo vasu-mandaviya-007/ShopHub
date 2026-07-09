@@ -1,0 +1,39 @@
+# Dependencies (Sabse heavy folder)
+node_modules/
+
+# Security (API keys aur passwords)
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+
+# Production Builds
+build/
+dist/
+.next/
+out/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Testing / Coverage
+coverage/
+
+# System & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Misc
+.cache/
+.turbo/
+*.tsbuildinfo
+
+
+start.ps1

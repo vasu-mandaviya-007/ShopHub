@@ -1,0 +1,65 @@
+/* 
+@keyframes mui-wave {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.mui-skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: rgba(0, 0, 0, 0.11);
+  animation: mui-wave 1.6s linear infinite;
+
+}
+ */
+
+
+/* Skeleton.css */
+.fk-skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: #f0f0f0;
+  /* background-color: #e9e9e9; */
+  /* Flipkart's base gray */
+  isolation: isolate;
+}
+
+.fk-skeleton-rounded {
+  border-radius: 4px;
+}
+
+.fk-skeleton-circle {
+  border-radius: 50%;
+}
+
+.fk-skeleton-text {
+  border-radius: 4px;
+  transform: scale(1, 0.7);
+  /* mimics MUI/FK text skeleton line squish */
+}
+
+/* the shimmer sweep */
+.fk-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(255, 255, 255, 0.55),
+      transparent);
+  animation: fk-shimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes fk-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
