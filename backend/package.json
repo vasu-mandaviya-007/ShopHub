@@ -16,6 +16,7 @@
     "mysql": "^2.18.1",
     "nodemailer": "^7.0.13",
     "nodemon": "^3.1.9",
+    "resend": "^6.17.2",
     "stripe": "^22.2.2"
   },
   "name": "backend",
