@@ -426,7 +426,7 @@ export const forgetPass = async (req, res) => {
         if (record.otp.otp && record.otp.sendtime && record.otp.sendtime > Date.now()) {
 
             const remainingSeconds = Math.ceil((record.otp.sendtime - Date.now()) / 1000);
-            
+
             const minutes = Math.floor(remainingSeconds / 60);
             const seconds = remainingSeconds % 60;
 
@@ -450,17 +450,68 @@ export const forgetPass = async (req, res) => {
         await record.save();
 
         const emailHtml = `
-            <div style="font-family: Arial, sans-serif; padding: 20px; color: #333;">
-                <h2>Password Reset Request</h2>
-                <p>Hello,</p>
-                <p>We received a request to reset the password for your <strong>Shopix</strong> account.</p>
-                <p>Your verification OTP is: <strong style="font-size: 24px; color: #0ea5e9; letter-spacing: 2px;">${generatedOtp}</strong></p>
-                <p style="color: #666; font-size: 14px;">This OTP is valid for 3 minutes. If you did not request this, please ignore this email.</p>
-            </div>
+            <!DOCTYPE html>
+            <html>
+            <body style="margin:0; padding:0; background-color:#f4f4f5; font-family: Arial, Helvetica, sans-serif;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f4f4f5; padding: 40px 0;">
+                <tr>
+                <td align="center">
+                    <table role="presentation" width="480" cellpadding="0" cellspacing="0" style="background-color:#ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,0.06);">
+
+                    <!-- Header with gradient -->
+                    <tr>
+                        <td style="background: linear-gradient(135deg, #3b82f6, #22d3ee); padding: 32px 40px; text-align: center;">
+                        <h1 style="margin:0; color:#ffffff; font-size: 22px; letter-spacing: 0.5px;">ShopHub</h1>
+                        </td>
+                    </tr>
+
+                    <!-- Body -->
+                    <tr>
+                        <td style="padding: 40px;">
+                        <h2 style="margin:0 0 12px; color:#18181b; font-size: 20px;">Password Reset Request</h2>
+                        <p style="margin:0 0 20px; color:#52525b; font-size: 15px; line-height: 1.6;">
+                            Hi there, we received a request to reset the password for your ShopHub account. Use the OTP below to continue.
+                        </p>
+
+                        <!-- OTP box -->
+                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin: 24px 0;">
+                            <tr>
+                            <td align="center" style="background-color:#f0f9ff; border: 1px solid #bae6fd; border-radius: 12px; padding: 20px;">
+                                <span style="font-size: 32px; font-weight: bold; letter-spacing: 8px; color:#0ea5e9;">
+                                ${generatedOtp}
+                                </span>
+                            </td>
+                            </tr>
+                        </table>
+
+                        <p style="margin:0 0 8px; color:#71717a; font-size: 13px;">
+                            This OTP is valid for <strong>3 minutes</strong>.
+                        </p>
+                        <p style="margin:0; color:#71717a; font-size: 13px;">
+                            If you didn't request this, you can safely ignore this email.
+                        </p>
+                        </td>
+                    </tr>
+
+                    <!-- Footer -->
+                    <tr>
+                        <td style="padding: 20px 40px; background-color:#fafafa; text-align:center; border-top: 1px solid #f4f4f5;">
+                        <p style="margin:0; color:#a1a1aa; font-size: 12px;">
+                            © ${new Date().getFullYear()} ShopHub. All rights reserved.
+                        </p>
+                        </td>
+                    </tr>
+
+                    </table>
+                </td>
+                </tr>
+            </table>
+            </body>
+            </html>
         `;
 
         try {
-            await sendMail(formattedEmail, 'ShopHub - Password Reset OTP', emailHtml); 
+            await sendMail(formattedEmail, 'ShopHub - Password Reset OTP', emailHtml);
         } catch (emailError) {
             console.error("Failed to send OTP email:", emailError);
             return res.status(500).json({ success: false, error: "Failed to send email. Please try again later." });

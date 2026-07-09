@@ -1,17 +1,9 @@
 import Users from "../models/user.model.js";
-import nodemailer from 'nodemailer';
 import jwt from 'jsonwebtoken';
 import crypto from 'crypto'; // Node.js built-in module for secure random numbers
 import { deleteOldAvatar } from "../utils/delete-image.utils.js";
 import sendMail from "../utils/sendMail.js";
 
-const transporter = nodemailer.createTransport({
-    service: 'gmail',
-    auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS, 
-    }
-});
 
 // ── 1. SEND OTP ──
 export const sendAdminOtp = async (req, res) => {
