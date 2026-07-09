@@ -345,11 +345,13 @@ import {
 } from 'react-icons/fi';
 import { BsCheckCircleFill } from 'react-icons/bs';
 import { showToast } from '../components/showToast';
+import { useCart } from '../context/CartContext';
 
 const OrderSuccess = () => {
 
     const navigate = useNavigate();
     const [searchParams] = useSearchParams();
+    const { getCartProduct  } = useCart();
 
     const [order, setOrder] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -394,7 +396,7 @@ const OrderSuccess = () => {
                 // webhook pe depend karta tha, jo delay ho sakta hai). Ab
                 // enable kar diya, aur agar ye fail bhi ho to non-fatal hai
                 // kyunki webhook hi source of truth hai.
-                if (sessionId) {
+                if (sessionId) { 
                     try {
                         await verifyPayment({ orderId, session_id: sessionId });
                     } catch (verifyErr) {
@@ -409,6 +411,7 @@ const OrderSuccess = () => {
 
                 if (data.success) {
                     setOrder(data.order);
+                    getCartProduct(true);
                     // Smooth reveal animation trigger
                     setTimeout(() => { if (isMounted) setVisible(true); }, 100);
 
