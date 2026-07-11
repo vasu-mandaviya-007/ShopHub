@@ -11,7 +11,7 @@ export const DEFAULT_SHIPPING_FEE = 99;
 
 export const CartProvider = ({ children }) => {
 
-    const requireAuth = (action = "do that") => {
+    const requireAuth = (action = "do that") => { 
         Swal.fire({
             title: "Login Required",
             text: `Please login to ${action}.`,

@@ -302,7 +302,7 @@ const RESET_COOKIE = 'resetToken';
 const RESET_COOKIE_OPTS = {
     httpOnly: true,
     secure: isProd,          // must be true in prod (HTTPS only)
-    sameSite: 'strict',
+    sameSite: 'none',
     maxAge: 3 * 60 * 1000,   // 3 minutes, same as OTP expiry
     path: '/',
 };

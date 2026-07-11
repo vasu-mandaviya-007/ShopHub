@@ -31,7 +31,7 @@ const Cart = () => {
 
      const promoApplied = !!appliedPromoCode;
      const discountAmt = promoDiscountAmt || 0;
-     const appliedLabel = appliedPromoCode || '';
+     const appliedLabel = appliedPromoCode || ''; 
 
      const cartEntries = cartData?.items || [];
      const validEntries = cartEntries.filter(e => e?.product);
